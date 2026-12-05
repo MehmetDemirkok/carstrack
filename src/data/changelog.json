@@ -2,6 +2,16 @@
   "$comment": "CarsTrack sürüm geçmişinin TEK kaynağı. En yeni sürüm en üstte. package.json 'version' alanı her zaman ilk kaydın 'version' değeriyle aynı olmalı (npm run version:check, build öncesi bunu denetler). Yeni sürüm: npm run release -- <patch|minor|major> \"Başlık\". Kurallar için bkz. CLAUDE.md > Sürümleme. Değişiklik türleri: yeni | iyilestirme | duzeltme | guvenlik.",
   "versions": [
     {
+      "version": "1.5.0",
+      "date": "2026-12-05",
+      "title": "İnaktif hesapların otomatik temizliği",
+      "changes": [
+        { "type": "yeni", "text": "90 gün boyunca ekipten hiç kimsenin kullanmadığı şirket hesapları artık otomatik olarak siliniyor. Silmeden önce ekipteki herkese 30, 15, 7 ve 1 gün kala e-posta ile haber veriliyor; bu sürede herhangi bir ekip üyesinin giriş yapması silme işlemini iptal ediyor." },
+        { "type": "iyilestirme", "text": "Uygulamayı açık tutan kullanıcılar da aktif sayılıyor; yeniden giriş yapmasanız bile uygulamayı kullandığınız sürece hesabınız silinmez." },
+        { "type": "guvenlik", "text": "Silinen hesapların yüklenen belge ve fotoğrafları da depolamadan kalıcı olarak temizleniyor. Gizlilik Politikası'nın saklama süresi bölümü bu kurala göre güncellendi." }
+      ]
+    },
+    {
       "version": "1.4.0",
       "date": "2026-11-23",
       "title": "Yeni araç formu yenilendi",

@@ -35,6 +35,10 @@
     {
       "path": "/api/cron/mileage-reminder",
       "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/cron/inactive-accounts",
+      "schedule": "30 8 * * *"
     }
   ]
 }
