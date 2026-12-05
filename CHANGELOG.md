@@ -3,6 +3,22 @@
 > Bu dosya `src/data/changelog.json` dosyasından otomatik üretilir — elle düzenlemeyin.
 > Yeni sürüm için: `npm run release -- <patch|minor|major> "Başlık"` (bkz. CLAUDE.md > Sürümleme).
 
+## v1.5.0 — 2026-12-05
+
+**İnaktif hesapların otomatik temizliği**
+
+### Yeni
+
+- 90 gün boyunca ekipten hiç kimsenin kullanmadığı şirket hesapları artık otomatik olarak siliniyor. Silmeden önce ekipteki herkese 30, 15, 7 ve 1 gün kala e-posta ile haber veriliyor; bu sürede herhangi bir ekip üyesinin giriş yapması silme işlemini iptal ediyor.
+
+### İyileştirme
+
+- Uygulamayı açık tutan kullanıcılar da aktif sayılıyor; yeniden giriş yapmasanız bile uygulamayı kullandığınız sürece hesabınız silinmez.
+
+### Güvenlik
+
+- Silinen hesapların yüklenen belge ve fotoğrafları da depolamadan kalıcı olarak temizleniyor. Gizlilik Politikası'nın saklama süresi bölümü bu kurala göre güncellendi.
+
 ## v1.4.0 — 2026-11-23
 
 **Yeni araç formu yenilendi**

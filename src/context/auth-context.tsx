@@ -19,6 +19,28 @@ interface AuthContextType {
   refreshProfile: () => Promise<void>;
 }
 
+/** Aynı cihazdan aktiflik bildirimi en fazla bu sıklıkta gönderilir. */
+const ACTIVITY_PING_INTERVAL_MS = 6 * 60 * 60 * 1000;
+
+/**
+ * Kullanıcının uygulamayı kullandığını sunucuya bildirir (profiles.last_active_at).
+ * inactive-accounts cron'u 90 gün boyunca kimsenin kullanmadığı şirketleri
+ * uyarıp siler; oturumu açık kalan kullanıcılar `last_sign_in_at`'i
+ * güncellemediği için bu sinyal gerekli. Hata uygulamayı asla etkilemez.
+ */
+function pingActivity(userId: string) {
+  if (typeof window === "undefined") return;
+  const key = `ct:last-activity-ping:${userId}`;
+  try {
+    const last = Number(window.localStorage.getItem(key) || 0);
+    if (Date.now() - last < ACTIVITY_PING_INTERVAL_MS) return;
+    window.localStorage.setItem(key, String(Date.now()));
+  } catch {
+    // localStorage kapalıysa (gizli mod vb.) yine de gönder.
+  }
+  fetch("/api/auth/activity", { method: "POST", keepalive: true }).catch(() => {});
+}
+
 const AuthContext = createContext<AuthContextType>({
   user: null,
   profile: null,
@@ -138,6 +160,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           window.location.href = "/login";
         }
       } else if (event === "TOKEN_REFRESHED" || event === "INITIAL_SESSION" || event === "SIGNED_IN") {
+        // Uzun süre açık kalan sekmeler de token yenilerken aktif sayılsın.
+        if (u) pingActivity(u.id);
         if (!initializedRef.current || event === "SIGNED_IN") {
           if (u) {
             // Unblock the UI immediately — pages can start fetching with companyId

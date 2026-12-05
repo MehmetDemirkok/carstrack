@@ -40,6 +40,13 @@ export const CRON_JOBS = [
       "Profili eksik (ad, departman, sürücüde ehliyet) kullanıcılara hatırlatma gönderir; kişi başı en fazla 4 kez, 7 gün arayla. Her gün 10:30 (TR).",
   },
   {
+    path: "/api/cron/inactive-accounts",
+    schedule: "30 8 * * *",
+    label: "İnaktif hesap temizliği",
+    description:
+      "90 gündür hiçbir üyesi kullanmayan şirketleri 30/15/7/1 gün kala uyarır, 90. günde tüm verisiyle siler. Her gün 11:30 (TR). Önizleme: ?dry=1.",
+  },
+  {
     path: "/api/cron/db-backup",
     schedule: "0 3 * * 1",
     label: "Veritabanı yedeği",

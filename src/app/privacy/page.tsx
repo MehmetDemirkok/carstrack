@@ -121,6 +121,7 @@ export default function PrivacyPage() {
             "Veriler, hesabınız veya şirket hesabı açık olduğu sürece ve yasal saklama süreleri boyunca tutulur.",
             "Ayarlar bölümünden hesabınızı kapattığınızda giriş erişiminiz hemen kapanır; kalıcı silme talebiniz ekibimizce elle işlenir ve en geç 30 gün içinde sonuçlandırılır.",
             "Şirketin tek yöneticisi hesabını kapatmadan önce başka bir yönetici atamalı veya bizimle iletişime geçmelidir.",
+            "Şirket hesabına 90 gün boyunca ekipten hiç kimse giriş yapmazsa, hesap ve tüm verileri (araçlar, belgeler, fotoğraflar, servis geçmişi, ekip hesapları) kalıcı olarak silinir. Silmeden önce ekipteki herkese 30, 15, 7 ve 1 gün kala e-posta ile haber verilir; bu sürede herhangi bir ekip üyesinin giriş yapması silme işlemini iptal eder.",
             "Silinen veriler, yedeklerin saklama süresi dolana kadar (Supabase'de en fazla 60 gün) yedeklerde kalabilir.",
           ]}
         />
